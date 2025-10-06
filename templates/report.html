@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Product Balance Report</h2>
+<table class="table table-bordered">
+  <thead>
+    <tr><th>Product</th><th>Warehouse</th><th>Quantity</th></tr>
+  </thead>
+  <tbody>
+    {% for row in data %}
+    <tr>
+      <td>{{ row.product }}</td>
+      <td>{{ row.location }}</td>
+      <td>{{ row.balance }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

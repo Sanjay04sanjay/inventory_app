@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Products</h2>
+<a href="/product/add" class="btn btn-primary mb-3">Add Product</a>
+<table class="table table-bordered">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Description</th><th>Price</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+    {% for p in products %}
+    <tr>
+      <td>{{ p.product_id }}</td>
+      <td>{{ p.name }}</td>
+      <td>{{ p.description }}</td>
+      <td>{{ p.price }}</td>
+      <td><a href="/product/edit/{{p.product_id}}" class="btn btn-sm btn-warning">Edit</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
